@@ -37,12 +37,5 @@ int main(int argc, char** argv){
   cmd_append(&cmd,"-lws2_32");
   if(!cmd_run_sync_and_reset(&cmd)) return 1;
 
-  // ----- Serveur : pas de raylib, juste server.cpp + Winsock -----
-  nob_cc(&cmd);
-  cmd_append(&cmd,"-ggdb3");
-  nob_cc_inputs(&cmd, "./src/server.cpp");
-  nob_cc_output(&cmd, "./Deployment/server.exe");
-  cmd_append(&cmd,"-lstdc++");
-  cmd_append(&cmd,"-lws2_32");
-  if(!cmd_run_sync_and_reset(&cmd)) return 1;
+  // Le serveur (src/server.cpp) est compile sur la VM Linux : voir serveur.ps1
 }
