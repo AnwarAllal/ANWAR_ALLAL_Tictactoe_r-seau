@@ -1,3 +1,14 @@
+#include <stdio.h>
+
+int main(void){
+    printf("Serveur demarre\n");
+    return 0;
+}
+
+/* ---------------------------------------------------------------
+   Ancien code (version Linux), garde pour les etapes 2 et 5
+   ---------------------------------------------------------------
+
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netdb.h>
@@ -5,7 +16,7 @@
 typedef int SOCKET;
 #define NB_PARTIES 4
 #define JOUEURS_PAR_PARTIE 2
-#define MAX_CLIENTS (NB_PARTIES * JOUEURS_PAR_PARTIE)'
+#define MAX_CLIENTS (NB_PARTIES * JOUEURS_PAR_PARTIE)
 
 typedef struct {
     SOCKET joueur[2];
@@ -41,8 +52,8 @@ int main(void){
             continue;
 
         if (bind(sock, rp->ai_addr, rp->ai_addrlen) == 0)
-            break;                  /* Success */
-        
+            break;
+
         listen(sock, LISTEN_BACKLOG)
     }
     struct sockaddr client_addr[MAX_CLIENTS] = {0}
@@ -50,8 +61,7 @@ int main(void){
 
     client_socks[0] = accept(sock,&client_addr[0],sizeof(client_addr[0]));
 
-
-    freeaddrinfo(result);           /* No longer needed */
+    freeaddrinfo(result);
 
     char msg[512] = {0};
     int len = snprintf(msg,"Hello World %d !",67);
@@ -60,8 +70,9 @@ int main(void){
     char buff[512] = {0};
     recv(client_socks[0],buff,512,0);
 
-    if (rp == NULL) {               /* No address succeeded */
+    if (rp == NULL) {
         fprintf(stderr, "Could not bind\n");
         exit(EXIT_FAILURE);
     }
 }
+*/
