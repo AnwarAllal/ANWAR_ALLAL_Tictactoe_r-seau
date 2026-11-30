@@ -26,7 +26,7 @@ int main(int argc, char** argv){
 
   nob_cc(&cmd);
   cmd_append(&cmd,"-ggdb3");
-  nob_cc_inputs(&cmd, "./src/main.cpp",temp_sprintf("./src/%s.cpp",LAB_NAME));
+  nob_cc_inputs(&cmd, "./src/main.cpp",temp_sprintf("./src/%s.cpp",LAB_NAME),"./src/net.cpp");
   cmd_append(&cmd,RAYLIB_INCLUDES);
   for(int i =0; i < o_files.count;++i){
       cmd_append(&cmd,o_files.items[i]);
